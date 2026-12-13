@@ -12,7 +12,7 @@ By participating you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md)
 ```bash
 git clone https://github.com/cdrrazan/TweetX.git
 cd TweetX
-bundle install          # Ruby 3.2.2, pinned in the Gemfile
+bundle install          # Ruby 3.2.2, pinned in .ruby-version and the Gemfile
 
 cp .env.sample .env     # then fill in your four X API values
 ```
@@ -29,8 +29,9 @@ bundle exec rspec       # the suite
 bundle exec rubocop     # lint; -a to autocorrect
 ```
 
-Both should be clean before you open a pull request. The suite runs in well
-under a second, so there is no excuse not to.
+Both should be clean before you open a pull request; CI runs the same two
+commands on every push and pull request. The suite runs in well under a second,
+so there is no excuse not to.
 
 To run a single file or a single example:
 
@@ -73,14 +74,30 @@ This repo also deliberately omits the web-only `Scheduler` methods that
 TweetX-web carries (`find_upcoming_by_id`, `remove_from_tweet_collection`,
 `post_tweet_and_get_id_url`). Please do not "restore" them without a CLI caller.
 
+## Code style
+
+RuboCop (with `rubocop-rspec`) is the style guide; `.rubocop.yml` explains each
+deviation from the defaults. Beyond what it enforces:
+
+- `snake_case` methods, variables and files; `CamelCase` classes and modules;
+  `SCREAMING_SNAKE_CASE` constants. Predicates end in `?`.
+- YARD on every class and public method: a summary line, `@param`, `@return`,
+  and `@example` where the behaviour isn't obvious.
+- Comments explain *why*. The existing ones mostly record a trap someone fell
+  into; keep that up.
+
 ## Pull requests
 
-- Branch off `main`. Please don't commit to `main` directly.
+- Branch off `main` as `type/short-description` (e.g. `fix/builtwith-casing`),
+  where `type` is the Conventional Commit type. Please don't commit to `main`
+  directly.
 - Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`,
   `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `style:`, `ci:`.
 - Explain **why** in the description, not just what. The diff already says what.
 - Add a spec for behaviour changes and bug fixes.
 - Keep `bundle exec rspec` and `bundle exec rubocop` clean.
+- Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) for anything a
+  user would notice.
 
 ## Reporting bugs
 
