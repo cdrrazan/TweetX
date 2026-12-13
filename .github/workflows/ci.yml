@@ -26,7 +26,7 @@ jobs:
     # series, and the Gemfile pins 3.2.2 exactly.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
