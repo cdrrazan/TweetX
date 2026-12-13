@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the TweetX CLI doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems go through [SECURITY.md](https://github.com/cdrrazan/TweetX/blob/main/SECURITY.md), not here.
+        **Never paste X API keys or tokens into an issue.**
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran.
+      placeholder: bundle exec ruby bin/tweetx preview
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Full output, with any credentials removed.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Hour and timezone when you ran it
+      description: The category is picked from the hour in Asia/Kathmandu, so this matters for scheduling bugs.
+      placeholder: 14:05 NPT
+  - type: input
+    id: ruby
+    attributes:
+      label: Ruby version
+      placeholder: ruby 3.2.2
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options:
+        - Locally
+        - GitHub Actions (deploy.yml)
+        - Other CI or cron
