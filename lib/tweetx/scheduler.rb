@@ -23,6 +23,11 @@ class Scheduler
   # Initialize the scheduler with X/Twitter API client.
   # Loads credentials from environment variables via dotenv.
   #
+  # Missing credentials do not raise here: commands that never post (preview,
+  # list, add, archive) must keep working without them. post_tweet checks.
+  #
+  # @return [Scheduler]
+  #
   def initialize
     @client = X::Client.new(
       api_key: ENV.fetch('X_API_KEY', nil),
@@ -123,6 +128,8 @@ class Scheduler
   end
 
   ##
+  # Lists the required credentials that are absent from the environment.
+  #
   # @return [Array<String>] Names of credentials that are unset or blank
   #
   def missing_credentials
@@ -323,9 +330,13 @@ class Scheduler
   ##
   # Formats tweet text with line breaks.
   # Adds line break after the first sentence and separates hashtags.
+  # Only the first occurrence of each is touched.
   #
   # @param text [String] The tweet text to format
   # @return [String] The formatted tweet text
+  # @example
+  #   format_tweet('Ship it. Then iterate. #ruby #devtips')
+  #   # => "Ship it.\n\nThen iterate. \n\n#ruby #devtips"
   #
   def format_tweet(text)
     formatted = text.sub('. ', ".\n\n")

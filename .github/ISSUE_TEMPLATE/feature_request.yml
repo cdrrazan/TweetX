@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to the TweetX CLI.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TweetX is deliberately small: a CSV queue, a Thor CLI and one post per hour. Fixes and sharp edges smoothed are the easiest changes to land.
+        Ideas for the web dashboard belong in [TweetX-web](https://github.com/cdrrazan/TweetX-web).
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that TweetX makes hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered

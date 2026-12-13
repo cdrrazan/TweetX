@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/cdrrazan/TweetX/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
+  - name: Web dashboard (TweetX-web)
+    url: https://github.com/cdrrazan/TweetX-web/issues
+    about: Issues with the Sinatra dashboard belong in the TweetX-web repo.

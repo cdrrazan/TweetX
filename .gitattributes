@@ -1,0 +1,8 @@
+# Normalise line endings to LF in the repository.
+* text=auto eol=lf
+
+# Appended to by `bin/tweetx tweet` (and the scheduled workflow), not edited by
+# hand: collapse its diffs in pull requests.
+data/tweet_published.csv linguist-generated=true
+
+*.ico binary
