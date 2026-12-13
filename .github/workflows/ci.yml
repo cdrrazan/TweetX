@@ -22,7 +22,9 @@ concurrency:
 jobs:
   test:
     name: RSpec + RuboCop
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) only ships the newest patch of each Ruby
+    # series, and the Gemfile pins 3.2.2 exactly.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
