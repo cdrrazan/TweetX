@@ -2,6 +2,10 @@
 
 _— Your Developer-First Tweet Automation Toolkit_
 
+[![CI](https://github.com/cdrrazan/TweetX/actions/workflows/ci.yml/badge.svg)](https://github.com/cdrrazan/TweetX/actions/workflows/ci.yml)
+[![Ruby 3.2](https://img.shields.io/badge/ruby-3.2.2-CC342D?logo=ruby&logoColor=white)](.ruby-version)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **TweetX** is a lightweight tweet scheduler for coders, writers, and creators who want to stay consistent without the hassle. Write your tweets once, sort them into categories, and let a cron job post one every hour.
 
 > ✅ A clean Ruby CLI, a CSV file, and a GitHub Action. That's the whole system.
@@ -23,7 +27,7 @@ It's a tweet CMS and bot for devs. Build once, automate forever.
 ```bash
 git clone https://github.com/cdrrazan/TweetX.git
 cd TweetX
-bundle install            # Ruby 3.2.2, pinned in the Gemfile
+bundle install            # Ruby 3.2.2 (.ruby-version)
 
 cp .env.sample .env       # then add your X API credentials
 ```
@@ -54,11 +58,11 @@ Start with `preview`. It runs the whole selection path and prints exactly what `
 ## 🧪 Tests and linting
 
 ```bash
-bundle exec rspec       # 72 examples
+bundle exec rspec       # the suite
 bundle exec rubocop     # -a to autocorrect
 ```
 
-Both are clean on `main`. The suite never touches the network — the X client is stubbed globally, so no test can post a tweet even with real credentials in your environment.
+Both are clean on `main`, and CI runs them on every push and pull request. The suite never touches the network — the X client is stubbed globally, so no test can post a tweet even with real credentials in your environment.
 
 ## 🕒 How scheduling works
 
@@ -74,6 +78,19 @@ The hour, in your configured timezone, decides the category:
 | 00–04 | nothing posts overnight |
 
 A random unpublished tweet from the matching category is chosen. Anything empty or over 280 characters is skipped.
+
+```mermaid
+flowchart LR
+  cron["cron / GitHub Actions"] --> cli["bin/tweetx tweet"]
+  cli --> sched["Scheduler#run"]
+  sched -->|hour in Asia/Kathmandu| cat["category_for_current_hour"]
+  queue[("data/tweet_collection.csv")] --> pick["random unpublished tweet<br/>in that category"]
+  archive[("data/tweet_published.csv")] -->|dedup by text| pick
+  cat --> pick
+  pick --> fmt["format_tweet + 280-char check"]
+  fmt --> x["X API v2: POST /tweets"]
+  x -->|tweet id + UTC timestamp| archive
+```
 
 Two things worth knowing:
 
@@ -91,7 +108,8 @@ TweetX/
 ├── data/tweet_published.csv          # the archive      (+ timestamp)
 ├── data/categories.txt               # category list
 ├── spec/                             # RSpec suite
-└── .github/workflows/deploy.yml.sample
+├── .github/workflows/ci.yml          # lint + tests on push and PR
+└── .github/workflows/deploy.yml.sample  # opt-in hourly publisher
 ```
 
 ## 🐙 Automating it
@@ -121,7 +139,7 @@ Ruby 3.2 · [Thor](https://github.com/rails/thor) · [x](https://github.com/sfer
 
 Pull requests welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first — it lists the handful of things in this codebase that break silently rather than loudly. Everyone participating is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Found a security issue? Please don't open an issue — see [SECURITY.md](SECURITY.md).
+Found a security issue? Please don't open an issue — see [SECURITY.md](SECURITY.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
 ## 📘 Ideas for later
 
